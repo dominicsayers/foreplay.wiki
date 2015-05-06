@@ -1,7 +1,9 @@
 Welcome to the foreplay wiki!
 
 ```
-roles.select { |r, i| r != DEFAULTS_KEY && r != filters['role'] }.map do |r, i| 
+roles.select do |r, i| 
+  r != DEFAULTS_KEY && r != filters['role']
+end.map do |r, i| 
   Foreplay::Engine::Role.new(
     environment,
     mode,
